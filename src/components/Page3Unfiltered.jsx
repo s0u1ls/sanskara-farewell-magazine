@@ -145,7 +145,7 @@ export default function Page3Unfiltered({ page3, onUpdatePage3, onUpdateSlot }) 
       {renderPolaroid(1, 'top-[32mm] left-[22mm] w-[68mm] h-[55mm] z-[24]', '-3deg', 'teal')}
       {renderPolaroid(2, 'top-[62mm] left-[4mm] w-[72mm] h-[55mm] z-[26]', '4deg', 'coral')}
 
-      {/* Torn sticker pills tucked into open spaces */}
+      {/* Torn sticker pills filling open dark charcoal pockets (never over faces!) */}
       <div className="torn-strip absolute top-[98mm] right-[10mm] z-[29] bg-[#f43f5e] text-white px-2.5 py-0.5 rotate-[3deg] shadow-md">
         <span className="font-mono-zine text-[6.8px] font-bold tracking-[0.18em] uppercase">
           GOOD VIBES ONLY
@@ -155,6 +155,25 @@ export default function Page3Unfiltered({ page3, onUpdatePage3, onUpdateSlot }) 
         <span className="font-marker text-[9.5px] tracking-wide">
           best chapter!
         </span>
+      </div>
+      <div className="torn-strip absolute top-[120mm] left-[6mm] z-[30] bg-[#fde047] text-[#141210] px-2 py-0.5 rotate-[4deg] shadow-md">
+        <span className="font-mono-zine text-[6.5px] font-bold tracking-[0.18em] uppercase">
+          ★ UNFILTERED
+        </span>
+      </div>
+      <div
+        className="pointer-events-none absolute top-[62mm] right-[1mm] w-[14mm] h-[4mm] rotate-[86deg] z-[31] shadow-sm"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(45deg, rgba(244,63,94,0.88) 0 4px, rgba(251,191,36,0.88) 4px 8px)',
+        }}
+      />
+      {/* Cute foil badge bottom-right edge */}
+      <div
+        className="pointer-events-none absolute bottom-[22mm] right-[3mm] z-[34] rotate-[10deg] rounded-full bg-[#facc15] border-2 border-[#141210] w-[12mm] h-[12mm] flex flex-col items-center justify-center shadow-md leading-none"
+      >
+        <span className="font-anton text-[7px] text-[#141210] tracking-tight">NO</span>
+        <span className="font-anton text-[7px] text-[#9f1239] tracking-tight">FILTER</span>
       </div>
 
       {/* DIAGONAL 35MM FILMSTRIP CUTTING ACROSS THE CENTER */}
@@ -320,6 +339,30 @@ export default function Page3Unfiltered({ page3, onUpdatePage3, onUpdateSlot }) 
         <path d="M548 616 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 Z" fill="#facc15" />
         <path d="M482 1030 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 Z" fill="#f472b6" />
 
+        {/* Cute rainbow arc sticker in far-right open dark space */}
+        <g transform="translate(744, 240) rotate(14)">
+          <path d="M-22 8 A22 22 0 0 1 22 8" stroke="#f43f5e" strokeWidth="4" strokeLinecap="round" />
+          <path d="M-16 8 A16 16 0 0 1 16 8" stroke="#facc15" strokeWidth="4" strokeLinecap="round" />
+          <path d="M-10 8 A10 10 0 0 1 10 8" stroke="#38bdf8" strokeWidth="4" strokeLinecap="round" />
+        </g>
+
+        {/* Purple lightning bolt left open pocket */}
+        <path d="M36 426 l-8 16 h7 l-5 14 l13 -18 h-7 l7 -12 Z" fill="#c084fc" />
+
+        {/* Colorful mini confetti dots tucked into dark margins */}
+        <circle cx="766" cy="400" r="3.5" fill="#facc15" />
+        <circle cx="754" cy="422" r="2.5" fill="#ec4899" />
+        <circle cx="774" cy="442" r="3" fill="#38bdf8" />
+        <circle cx="24" cy="542" r="3" fill="#facc15" />
+        <circle cx="42" cy="562" r="2.5" fill="#f43f5e" />
+
+        {/* Cute sunglasses doodle top-right edge */}
+        <g transform="translate(746, 360) rotate(-18)" stroke="#ffffff" strokeWidth="2.4" fill="rgba(244,114,182,0.5)">
+          <rect x="-18" y="-6" width="14" height="11" rx="4" />
+          <rect x="4" y="-6" width="14" height="11" rx="4" />
+          <path d="M-4 -2 H4" fill="none" />
+        </g>
+
         {/* White wavy zig-zag tucked cleanly in the outer right dark margin */}
         <path
           d="M780 860 l-10 -12 l10 -12 l-10 -12 l10 -12"
@@ -377,14 +420,15 @@ export default function Page3Unfiltered({ page3, onUpdatePage3, onUpdateSlot }) 
         <span className="font-caveat font-bold text-[19px] leading-none">explore</span>
       </div>
 
-      {/* White handwritten floating note */}
-      <div className="pointer-events-none absolute top-[156mm] right-[14mm] z-[34] -rotate-[5deg] text-right">
-        <EditableText
-          value={page3.subtitle}
-          onChange={(v) => onUpdatePage3('subtitle', v)}
-          multiline
-          className="font-caveat font-bold text-[15px] leading-[1.08] text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] max-w-[44mm] pointer-events-auto"
-        />
+      {/* Readable handwritten caption pill cleanly in the open dark pocket under the title — NEVER covering faces! */}
+      <div className="absolute top-[148mm] left-[36mm] z-[34] -rotate-[2deg]">
+        <div className="bg-[#fdfaf3]/94 text-[#141210] px-2.5 py-0.5 shadow-md border border-[#141210]/20 torn-strip">
+          <EditableText
+            value={page3.subtitle}
+            onChange={(v) => onUpdatePage3('subtitle', v)}
+            className="font-caveat font-bold text-[12.5px] leading-none whitespace-nowrap"
+          />
+        </div>
       </div>
 
       {/* Compact page footer */}

@@ -255,6 +255,37 @@ export default function Page2Childhood({ page2, onUpdatePage2, onUpdateSlot }) {
         }}
       />
 
+      {/* EXTRA B&W ARCHIVE STICKERS FILLING OPEN POCKETS */}
+      {/* Mid-right open pocket: vintage REWIND cassette sticker */}
+      <div className="pointer-events-none absolute top-[156mm] right-[4mm] z-[33] rotate-[4deg] bg-[#141210] text-[#f4efe6] px-2.5 py-1 shadow-md border border-white/25">
+        <div className="flex items-center gap-1.5 font-mono-zine text-[6.6px] font-bold tracking-[0.18em]">
+          <span>◀◀</span>
+          <span>REWIND</span>
+        </div>
+      </div>
+
+      {/* Top-center pocket below OLD gold stamp: MEMORY BANK ink badge */}
+      <div
+        className="pointer-events-none absolute top-[31mm] left-[86mm] z-[30] rotate-[4deg] border border-dashed border-[#141210] bg-[#faf7f0]/90 px-2 py-0.5 font-mono-zine text-[5.8px] font-bold tracking-[0.18em] text-[#141210] uppercase"
+      >
+        100% NOSTALGIA
+      </div>
+
+      {/* Bottom-right open corner date stamp */}
+      <div
+        className="pointer-events-none absolute bottom-[19mm] right-[4mm] z-[34] -rotate-[7deg] border-2 border-double border-[#141210] bg-[#f4efe6]/90 px-2 py-0.5 font-oswald text-[8.5px] font-bold tracking-[0.14em] text-[#141210] uppercase"
+      >
+        ’25–’27
+      </div>
+
+      {/* Checkered washi tab peeking off mid-right photo edge */}
+      <div
+        className="pointer-events-none absolute top-[116mm] right-[2mm] w-[14mm] h-[4mm] rotate-[86deg] z-[31] opacity-80 shadow-sm"
+        style={{
+          backgroundImage: 'repeating-linear-gradient(45deg, #1f1d1a 0 4px, #f4efe6 4px 8px)',
+        }}
+      />
+
       {/* HAND-DRAWN SVG DOODLES & STICKERS (tucked cleanly into open margins) */}
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none z-[32]"
@@ -292,17 +323,25 @@ export default function Page2Childhood({ page2, onUpdatePage2, onUpdateSlot }) {
           <path d="M-8 4 Q0 12 8 4" stroke="#141210" strokeWidth="2.8" strokeLinecap="round" />
         </g>
 
-        {/* Outline stars over filmstrip */}
+        {/* Lightning bolt doodle top-left pocket */}
         <path
-          d="M526 420 l7 16 l17 2 l-13 11 l4 17 l-15 -9 l-15 9 l4 -17 l-13 -11 l17 -2 Z"
-          stroke="#f4efe6"
-          strokeWidth="2.8"
+          d="M342 292 l-10 18 h9 l-6 16 l16 -20 h-9 l8 -14 Z"
+          fill="#141210"
+        />
+
+        {/* Outline stars tucked cleanly into dark filmstrip top sprocket border (off faces!) */}
+        <path
+          d="M726 392 l6 14 l15 2 l-11 9 l3 15 l-13 -8 l-13 8 l3 -15 l-11 -9 l15 -2 Z"
+          stroke="#141210"
+          strokeWidth="2.5"
+          fill="#f4efe6"
           strokeLinejoin="round"
         />
         <path
-          d="M568 468 l4 10 l11 1 l-8 7 l2 11 l-9 -6 l-9 6 l2 -11 l-8 -7 l11 -1 Z"
+          d="M452 384 l4 10 l11 1 l-8 7 l2 11 l-9 -6 l-9 6 l2 -11 l-8 -7 l11 -1 Z"
           stroke="#141210"
-          strokeWidth="2.5"
+          strokeWidth="2.2"
+          fill="#f4efe6"
           strokeLinejoin="round"
         />
         {/* Small music note doodle left margin */}
@@ -326,9 +365,12 @@ export default function Page2Childhood({ page2, onUpdatePage2, onUpdateSlot }) {
           strokeWidth="3"
           fill="#f4efe6"
         />
-        {/* Sparkle dots bottom */}
+        {/* Extra mini sparkle stars & dot confetti */}
         <path d="M294 980 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4 Z" fill="#141210" />
         <path d="M510 1030 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 Z" fill="#141210" />
+        <path d="M402 640 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 Z" fill="#141210" opacity="0.85" />
+        <circle cx="384" cy="616" r="3" fill="#141210" />
+        <circle cx="424" cy="662" r="2.5" fill="#141210" />
         {/* Tiny crescent moon sticker */}
         <path
           d="M36 410 A12 12 0 1 0 50 426 A9 9 0 1 1 36 410 Z"
@@ -336,6 +378,9 @@ export default function Page2Childhood({ page2, onUpdatePage2, onUpdateSlot }) {
           stroke="#141210"
           strokeWidth="2.5"
         />
+        {/* Subtle cross marks */}
+        <path d="M768 620 v10 M763 625 h10" stroke="#141210" strokeWidth="2.4" />
+        <path d="M36 820 l8 8 M44 820 l-8 8" stroke="#141210" strokeWidth="2.4" />
       </svg>
 
       {/* Vintage retro B&W camera badge bottom-right */}

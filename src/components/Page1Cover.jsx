@@ -101,16 +101,79 @@ export default function Page1Cover({
         <p className="m-0">{NEWS_RIGHT}</p>
       </div>
 
+      {/* Registration crop marks & CMYK press dots along outer edges (authentic print-zine detail) */}
+      <div className="pointer-events-none absolute top-[2.5mm] left-[2.5mm] z-[35] opacity-55">
+        <div className="w-[4mm] h-[0.6px] bg-[#141210]" />
+        <div className="w-[0.6px] h-[4mm] bg-[#141210] -mt-[0.6px]" />
+      </div>
+      <div className="pointer-events-none absolute top-[2.5mm] right-[2.5mm] z-[35] opacity-55 flex flex-col items-end">
+        <div className="w-[4mm] h-[0.6px] bg-[#141210]" />
+        <div className="w-[0.6px] h-[4mm] bg-[#141210] -mt-[0.6px]" />
+      </div>
+      <div className="pointer-events-none absolute bottom-[2.5mm] left-[2.5mm] z-[35] opacity-55 flex items-center gap-[1.2mm]">
+        <span className="w-[1.8mm] h-[1.8mm] rounded-full bg-[#06b6d4]" />
+        <span className="w-[1.8mm] h-[1.8mm] rounded-full bg-[#ec4899]" />
+        <span className="w-[1.8mm] h-[1.8mm] rounded-full bg-[#facc15]" />
+        <span className="w-[1.8mm] h-[1.8mm] rounded-full bg-[#141210]" />
+      </div>
+
       {/* Subtle decorative B&W snapshot peeking off the right edge like the reference */}
       <div
-        className="pointer-events-none absolute right-[-8mm] bottom-[34mm] w-[28mm] h-[40mm] rotate-[16deg] opacity-70 shadow-md overflow-hidden border-2 border-[#f4efe6] z-[5]"
+        className="pointer-events-none absolute right-[-8mm] bottom-[34mm] w-[28mm] h-[40mm] rotate-[16deg] opacity-75 shadow-md overflow-hidden border-2 border-[#f4efe6] z-[5]"
         aria-hidden="true"
       >
         <img
           src="./photos/p66.jpg"
-          alt=""
+          alt="Decorative peek"
           className="w-full h-full object-cover vanguard-bw-grade"
         />
+      </div>
+
+      {/* Playful hand-drawn zine margin doodles & starbursts */}
+      <svg
+        className="pointer-events-none absolute inset-0 w-full h-full z-[33]"
+        viewBox="0 0 794 1123"
+        fill="none"
+      >
+        <path d="M26 24 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 Z" fill="#ea5a22" />
+        <path d="M52 16 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2 Z" fill="#141210" />
+        <g transform="translate(766, 200)" stroke="#d41b3f" strokeWidth="2.4" strokeLinecap="round">
+          <path d="M0 -8 V8 M-7 -4 L7 4 M-7 4 L7 -4" />
+        </g>
+        <path d="M774 340 v14 M767 347 h14" stroke="#141210" strokeWidth="1.8" opacity="0.6" />
+        <path d="M18 468 Q32 482 22 504" stroke="#141210" strokeWidth="2" strokeDasharray="3 3" />
+        <path d="M18 498 l4 8 l6 -6" stroke="#141210" strokeWidth="2" strokeLinecap="round" />
+        <path d="M20 976 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 Z" fill="#141210" opacity="0.7" />
+        <path d="M138 1096 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 Z" fill="#ea5a22" />
+      </svg>
+
+      {/* Torn masking tape holding top-left edge of centerpiece */}
+      <div
+        className="pointer-events-none absolute top-[72mm] left-[2mm] w-[18mm] h-[4.6mm] -rotate-[28deg] z-[34] shadow-sm"
+        style={{
+          background: 'rgba(241, 229, 198, 0.88)',
+          borderLeft: '1px dashed rgba(100,85,55,0.3)',
+          borderRight: '1px dashed rgba(100,85,55,0.3)',
+        }}
+      />
+
+      {/* Small vintage rubber stamp pill top-left margin */}
+      <div
+        className="pointer-events-none absolute top-[21mm] left-[3mm] z-[34] -rotate-[9deg] border border-[#b91c1c] bg-[#f4efe6]/88 px-1.5 py-[1px] font-mono-zine text-[5.4px] font-bold tracking-[0.16em] text-[#b91c1c] uppercase shadow-sm"
+      >
+        ★ ISSUE 01
+      </div>
+
+      {/* Tiny barcode sticker tucked bottom-right margin */}
+      <div className="pointer-events-none absolute bottom-[2.2mm] right-[16mm] z-[34] flex items-center gap-1 opacity-78">
+        <div className="h-[3.5mm] flex items-stretch gap-[0.8px]">
+          {[1.5,0.8,2.2,0.8,1.5,0.8,1,2,1.2,0.8,1.8,0.8,1.4].map((w, i) => (
+            <span key={i} className="bg-[#141210]" style={{ width: `${w}px` }} />
+          ))}
+        </div>
+        <span className="font-mono-zine text-[5px] tracking-[0.12em] text-[#292524]">
+          2025-27
+        </span>
       </div>
 
       {/* MAIN FULL-BLEED STACK */}
@@ -229,8 +292,8 @@ export default function Page1Cover({
                 'polygon(1.8% 3%, 8% 0.5%, 16% 2.5%, 24% 0%, 34% 2%, 44% 0.3%, 55% 1.8%, 66% 0%, 76% 2.2%, 86% 0.4%, 94% 2.4%, 99% 1%, 100% 10%, 98.8% 24%, 100% 38%, 98.6% 54%, 100% 70%, 98.8% 85%, 97.6% 98.5%, 88% 99.6%, 72% 98.6%, 54% 100%, 36% 98.5%, 18% 99.7%, 1.6% 98.8%, 0.4% 86%, 1.4% 72%, 0% 56%, 1.3% 40%, 0.2% 24%)',
             }}
           >
-            {/* PHOTO 1 — HUGE COLOR HERO CLASS PHOTO */}
-            <div className="relative w-full flex-[1.32] min-h-0 bg-[#141210]">
+            {/* PHOTO 1 — HUGE COLOR HERO CLASS PHOTO (proportioned so ALL 13 Commerce & Science faces fit cleanly!) */}
+            <div className="relative w-full flex-[1.06] min-h-0 bg-[#141210]">
               <PhotoSlot
                 src={edition.coverPhoto}
                 alt={`${edition.label} Class Group Photo`}
@@ -240,21 +303,28 @@ export default function Page1Cover({
                 onUpload={(url) => onUpdateEdition('coverPhoto', url)}
                 className="w-full h-full"
               />
+              {/* Small vintage "KEEP FOREVER" tape tab peeking on top-right corner */}
+              <div
+                className="pointer-events-none absolute top-[3.5mm] right-[4mm] z-20 px-2 py-0.5 rotate-[3deg] bg-[#facc15] text-[#141210] shadow font-mono-zine text-[6.2px] font-bold tracking-[0.18em] uppercase"
+              >
+                ★ KEEP FOREVER ★
+              </div>
             </div>
 
-            {/* Subtle dark torn divider strip with Class of '27 script */}
+            {/* Subtle dark torn divider strip with Class of '27 script + tiny paperclip */}
             <div className="relative z-20 -my-[3.8mm] py-[1.2mm] px-4 flex items-center justify-center pointer-events-none">
-              <div className="bg-[#161513]/92 px-5 py-1 border border-white/25 shadow-lg -rotate-[1deg]">
+              <div className="relative bg-[#161513]/92 px-5 py-1 border border-white/25 shadow-lg -rotate-[1deg]">
                 <EditableText
                   value={edition.coverSecondCaption || "Class of '27 · A year of memories"}
                   onChange={(v) => onUpdateEdition('coverSecondCaption', v)}
                   className="font-caveat font-bold text-[20px] leading-none text-[#f8f4ec] pointer-events-auto"
                 />
+                <span className="absolute -top-[1.5mm] -right-[2.5mm] w-[4mm] h-[4mm] rounded-full bg-[#ea5a22] border border-white shadow" />
               </div>
             </div>
 
             {/* PHOTO 2 — GRAINY MONOCHROME MEMORY BAND */}
-            <div className="relative w-full flex-[0.98] min-h-0 bg-[#141210]">
+            <div className="relative w-full flex-[1.12] min-h-0 bg-[#141210]">
               <PhotoSlot
                 src={edition.coverBackdropPhoto}
                 alt={`${edition.label} Second Cover Photo`}

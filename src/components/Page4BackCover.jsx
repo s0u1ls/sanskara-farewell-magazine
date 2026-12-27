@@ -104,20 +104,35 @@ export default function Page4BackCover({
 
       {/* MAIN STACK: Tiny understated edition header + 2 stacked OPEN MOLESKINE JOURNALS */}
       <div className="relative z-10 flex flex-col h-full justify-between px-[11mm] pt-[8mm] pb-[6.5mm] gap-[5.5mm]">
-        {/* Whisper-quiet informal top label */}
+      {/* Whisper-quiet informal top label — high contrast on both sage & clay washes */}
         <header className="flex items-center justify-between px-1 shrink-0">
           <div className="flex items-baseline gap-2.5">
-            <span className="font-garamond italic text-[20px] leading-none text-[#2c342e]">
+            <span className="font-garamond italic font-semibold text-[21px] leading-none text-[#1e2420]">
               notes from our teachers
             </span>
-            <span className="font-mono-zine text-[7px] tracking-[0.22em] uppercase text-[#4a554c]">
+            <span className="font-mono-zine font-bold text-[7px] tracking-[0.2em] uppercase text-[#2d342f]">
               · {edition.shortBadge} · {data.academicYear}
             </span>
           </div>
-          <span className="font-caveat font-bold text-[16px] text-[#3a453c]">
+          <span className="font-caveat font-bold text-[16.5px] text-[#1e2420]">
             keep these forever ♥
           </span>
         </header>
+
+        {/* Decorative mini postage stamp tucked top-right corner */}
+        <div
+          className="pointer-events-none absolute top-[16mm] right-[4mm] z-[26] rotate-[8deg] bg-[#fdfaf3]/95 p-[2px] shadow-md"
+          style={{ border: '1.8px dashed #d46b57' }}
+        >
+          <div className="border border-[#7c9680] px-1.5 py-0.5 text-center leading-tight">
+            <div className="font-mono-zine text-[4.8px] tracking-[0.18em] uppercase text-[#4a5a4d]">
+              WITH LOVE
+            </div>
+            <div className="font-garamond italic font-bold text-[10px] text-[#c2410c]">
+              ’25–’27
+            </div>
+          </div>
+        </div>
 
         {/* TWO STACKED OPEN NOTEBOOKS */}
         <div className="flex-1 min-h-0 flex flex-col justify-between gap-[6.5mm]">
@@ -150,32 +165,79 @@ export default function Page4BackCover({
                   />
                 </div>
 
-                {/* Circled handwritten signature (matches "GO DEEPER" pen circle in reference!) */}
+                {/* Signature flourish: circled oval for short 1-line names, crisp double underline + heart for 2-line sign-offs */}
                 <div className="mt-2 flex items-center justify-between gap-2 shrink-0">
-                  <div className="relative inline-block px-3 py-1">
+                  {teacher.signOff.includes('\n') ? (
+                    <div className="relative inline-block pb-1">
+                      <EditableText
+                        value={teacher.signOff}
+                        onChange={(v) => onUpdateTeacherCard(idx, 'signOff', v)}
+                        multiline
+                        className="font-caveat font-bold text-[#1b1917] whitespace-pre-line text-[15px] leading-[1.12] relative z-10"
+                      />
+                      <svg
+                        className="w-full h-[6px] mt-0.5 pointer-events-none"
+                        viewBox="0 0 180 10"
+                        preserveAspectRatio="none"
+                        fill="none"
+                      >
+                        <path
+                          d="M2 4 Q50 1 95 4 T178 3"
+                          stroke={isScience ? '#7c9680' : '#c2410c'}
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d="M12 8 Q70 6 125 8 T170 7"
+                          stroke={isScience ? '#d8a395' : '#e07a5f'}
+                          strokeWidth="1.2"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </div>
+                  ) : (
+                    <div className="relative inline-block px-3.5 py-1">
+                      <svg
+                        className="pointer-events-none absolute inset-0 w-full h-full"
+                        viewBox="0 0 180 44"
+                        preserveAspectRatio="none"
+                        fill="none"
+                      >
+                        <path
+                          d="M12 24 C8 8, 165 4, 170 22 C175 40, 18 42, 10 24 C6 15, 76 6, 152 12"
+                          stroke="#2b2824"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          opacity="0.72"
+                        />
+                      </svg>
+                      <EditableText
+                        value={teacher.signOff}
+                        onChange={(v) => onUpdateTeacherCard(idx, 'signOff', v)}
+                        multiline
+                        className={`font-caveat font-bold text-[#1b1917] whitespace-pre-line relative z-10 ${
+                          isLong ? 'text-[14.5px] leading-[1.08]' : 'text-[15.5px] leading-[1.1]'
+                        }`}
+                      />
+                    </div>
+                  )}
+
+                  {/* Delicate pressed botanical sprig filling the open bottom corner of shorter Notebook 1 */}
+                  {!isLong && (
                     <svg
-                      className="pointer-events-none absolute inset-0 w-full h-full"
-                      viewBox="0 0 180 44"
-                      preserveAspectRatio="none"
+                      className="pointer-events-none opacity-60 shrink-0 -rotate-[12deg]"
+                      width="44"
+                      height="38"
+                      viewBox="0 0 48 42"
                       fill="none"
                     >
-                      <path
-                        d="M12 24 C8 8, 165 4, 170 22 C175 40, 18 42, 10 24 C6 15, 76 6, 152 12"
-                        stroke="#2b2824"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        opacity="0.72"
-                      />
+                      <path d="M8 38 Q22 22 40 6" stroke={isScience ? '#5c7861' : '#9a6b54'} strokeWidth="1.5" strokeLinecap="round" />
+                      <ellipse cx="22" cy="24" rx="5" ry="2.2" transform="rotate(-38 22 24)" fill={isScience ? '#8ba88e' : '#d8a395'} />
+                      <ellipse cx="28" cy="18" rx="4.5" ry="2" transform="rotate(18 28 18)" fill={isScience ? '#a3bfa5' : '#e4b8aa'} />
+                      <ellipse cx="16" cy="30" rx="5" ry="2.2" transform="rotate(24 16 30)" fill={isScience ? '#7c9680' : '#c98e7b'} />
+                      <ellipse cx="34" cy="12" rx="4" ry="1.8" transform="rotate(-24 34 12)" fill={isScience ? '#9db39f' : '#d8a395'} />
                     </svg>
-                    <EditableText
-                      value={teacher.signOff}
-                      onChange={(v) => onUpdateTeacherCard(idx, 'signOff', v)}
-                      multiline
-                      className={`font-caveat font-bold text-[#1b1917] whitespace-pre-line relative z-10 ${
-                        isLong ? 'text-[14.5px] leading-[1.08]' : 'text-[15.5px] leading-[1.1]'
-                      }`}
-                    />
-                  </div>
+                  )}
                 </div>
               </div>
             )
@@ -233,6 +295,21 @@ export default function Page4BackCover({
                 }`}
                 style={{ transform: `rotate(${teacher.cardTilt})` }}
               >
+                {/* Classic real Moleskine silk ribbon bookmark peeking down from spine */}
+                <div
+                  className="pointer-events-none absolute -bottom-[4.5mm] left-1/2 -translate-x-1/2 w-[3.2mm] h-[6mm] z-20 shadow-sm"
+                  style={{
+                    backgroundColor: idx === 0 ? '#d8826e' : '#7c9680',
+                    clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%)',
+                  }}
+                />
+                {/* Tiny pastel washi tab on outer journal edge */}
+                <div
+                  className="pointer-events-none absolute -right-[2.5mm] top-[18mm] w-[5.5mm] h-[14mm] rotate-[2deg] z-20 shadow-sm"
+                  style={{
+                    backgroundColor: idx === 0 ? 'rgba(235,155,136,0.85)' : 'rgba(250,204,21,0.82)',
+                  }}
+                />
                 {/* Open notebook cream double-page spread */}
                 <div className="relative flex w-full h-full rounded-[3px] overflow-hidden bg-[#faf6ec]">
                   {photoOnRight ? (
@@ -268,12 +345,12 @@ export default function Page4BackCover({
           })}
         </div>
 
-        {/* Quiet minimal bottom footer */}
+        {/* Quiet minimal bottom footer — crisp readable contrast pill */}
         <footer className="flex items-center justify-between px-1 shrink-0">
-          <span className="font-garamond italic text-[13px] text-[#fdfaf3] drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]">
+          <span className="font-garamond italic font-medium text-[13.5px] text-[#fdfaf3] bg-[#1f2621]/45 px-2.5 py-0.5 rounded-full">
             turned pages, lasting memories
           </span>
-          <span className="font-mono-zine text-[6.8px] tracking-[0.22em] text-[#fdfaf3]/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]">
+          <span className="font-mono-zine font-bold text-[6.8px] tracking-[0.22em] text-[#fdfaf3] bg-[#1f2621]/55 px-2.5 py-0.5 rounded-full">
             PAGE 04 OF 04
           </span>
         </footer>
