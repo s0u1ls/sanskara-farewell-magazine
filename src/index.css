@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #f4efe6;
+    --paper-deep: #e8e0d2;
+    --ink: #141210;
+    --ink-soft: #3a352f;
+    --crimson: #b91c1c;
+    --orange: #c2410c;
+    --teal: #0f766e;
+    --magenta: #be185d;
+    --mustard: #d97706;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #1f1d1a;
+    color: var(--ink);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Font helpers */
+.font-anton { font-family: 'Anton', Impact, sans-serif; }
+.font-archivo { font-family: 'Archivo Black', sans-serif; }
+.font-oswald { font-family: 'Oswald', sans-serif; }
+.font-bodoni { font-family: 'Bodoni Moda', Georgia, serif; }
+.font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+.font-instrument { font-family: 'Instrument Serif', Georgia, serif; }
+.font-news { font-family: 'Newsreader', Georgia, serif; }
+.font-mono-zine { font-family: 'Space Mono', monospace; }
+.font-typewriter { font-family: 'Courier Prime', monospace; }
+.font-marker { font-family: 'Permanent Marker', cursive; }
+.font-caveat { font-family: 'Caveat', cursive; }
+.font-garamond { font-family: 'EB Garamond', Georgia, serif; }
+.font-baskerville { font-family: 'Libre Baskerville', Georgia, serif; }
+.font-stencil { font-family: 'Black Ops One', Impact, sans-serif; }
+.font-grotesk { font-family: 'Space Grotesk', system-ui, sans-serif; }
+
+/* Heavy Vanguard analog zine film grain & paper texture */
+.vanguard-grain-top {
+  pointer-events: none;
+  opacity: 0.34;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='vg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23vg)' opacity='0.72'/%3E%3C/svg%3E");
+}
+
+.vanguard-halftone-card {
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.14) 0.9px, transparent 1.1px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cn)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 4px 4px, 160px 160px;
+}
+
+.vanguard-photo-grade {
+  filter: contrast(1.06) saturate(0.88) brightness(0.96) sepia(0.05);
+}
+
+.vanguard-bw-grade {
+  filter: grayscale(100%) contrast(1.18) brightness(0.92) sepia(0.06);
+}
+
+/* Textured newsprint surface */
+.newsprint-bg {
+  background-color: #f4efe6;
+  background-image:
+    radial-gradient(rgba(20, 18, 16, 0.045) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(130, 110, 80, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 252, 246, 0.55) 0%, rgba(232, 223, 206, 0.38) 100%);
+  background-size: 11px 11px, 23px 23px, 100% 100%;
+  background-position: 0 0, 5px 7px, 0 0;
+}
+
+/* Aged monochrome archive surface for Page 2 */
+.archive-paper-bg {
+  background-color: #ece7de;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.08) 0.8px, transparent 0.8px),
+    radial-gradient(rgba(0, 0, 0, 0.04) 1.1px, transparent 1.1px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.016) 0px,
+      rgba(0, 0, 0, 0.016) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  background-size: 7px 7px, 17px 17px, 100% 100%;
+}
+
+/* Dark charcoal scrapbook surface for Page 3 */
+.magazine-page.charcoal-scrapbook-bg,
+.charcoal-scrapbook-bg {
+  background-color: #21201f !important;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.055) 0.8px, transparent 0.8px),
+    radial-gradient(rgba(0, 0, 0, 0.28) 1.2px, transparent 1.2px),
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.065) 0%, transparent 45%),
+    radial-gradient(circle at 82% 88%, rgba(255, 255, 255, 0.05) 0%, transparent 45%);
+  background-size: 10px 10px, 18px 18px, 100% 100%, 100% 100%;
+}
+
+/* Lined notebook paper surface for Page 4 taped letter cards */
+.lined-letter-bg {
+  background-color: #fdfaf3;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 20px,
+    rgba(120, 105, 85, 0.14) 20px,
+    rgba(120, 105, 85, 0.14) 21px
+  );
+  background-position: 0 8px;
+}
+
+/* Subtle halftone dot overlay */
+.halftone-dots {
+  background-image: radial-gradient(rgba(20, 18, 16, 0.28) 1.15px, transparent 1.25px);
+  background-size: 5px 5px;
+}
+
+.halftone-light {
+  background-image: radial-gradient(rgba(20, 18, 16, 0.14) 1px, transparent 1.15px);
+  background-size: 6px 6px;
+}
+
+.halftone-color {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.3px);
+  background-size: 6px 6px;
+}
+
+/* SVG subtle film grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Torn cutout edges */
+.torn-cover-outer {
+  clip-path: polygon(
+    1% 2%, 6% 0.5%, 13% 2.2%, 21% 0.6%, 29% 2%, 37% 0.4%, 46% 1.8%, 55% 0.5%, 63% 2%, 72% 0.6%, 81% 1.9%, 89% 0.5%, 96% 1.8%, 99% 0.8%,
+    99.6% 9%, 98.4% 19%, 99.7% 31%, 98.6% 42%, 99.8% 54%, 98.5% 66%, 99.6% 78%, 98.7% 90%, 99.4% 98%,
+    92% 99.2%, 84% 97.6%, 75% 99.4%, 66% 97.9%, 57% 99.2%, 48% 97.5%, 39% 99.3%, 30% 97.8%, 21% 99.1%, 12% 97.7%, 4% 99.2%, 0.6% 97.8%,
+    1.5% 88%, 0.3% 76%, 1.6% 64%, 0.4% 52%, 1.4% 40%, 0.3% 28%, 1.6% 16%, 0.5% 6%
+  );
+}
+
+.torn-strip {
+  clip-path: polygon(
+    0.5% 6%, 4% 0%, 10% 4%, 18% 0%, 27% 3%, 37% 0%, 48% 4%, 59% 0%, 71% 3%, 82% 0%, 92% 4%, 99.5% 1%,
+    99% 95%, 93% 100%, 84% 95%, 73% 100%, 62% 96%, 50% 100%, 38% 95%, 26% 100%, 14% 96%, 5% 100%, 0% 94%
+  );
+}
+
+.torn-card {
+  clip-path: polygon(
+    0% 1.5%, 5% 0%, 12% 1.6%, 22% 0.2%, 34% 1.4%, 47% 0%, 60% 1.5%, 72% 0.1%, 84% 1.4%, 94% 0%, 100% 1.2%,
+    99.2% 18%, 100% 36%, 99% 54%, 100% 72%, 99.1% 88%, 99.8% 99%,
+    92% 98.4%, 81% 100%, 69% 98.5%, 57% 99.9%, 44% 98.4%, 31% 100%, 18% 98.6%, 7% 100%, 0.5% 98.5%,
+    1.1% 82%, 0% 64%, 1% 45%, 0.1% 25%
+  );
+}
+
+/* Masking tape strip */
+.masking-tape {
+  background: rgba(241, 229, 198, 0.84);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  border-left: 1px dashed rgba(140, 120, 80, 0.25);
+  border-right: 1px dashed rgba(140, 120, 80, 0.25);
+}
+
+/* Rubber stamp ink effect */
+.rubber-stamp {
+  border-style: double;
+  border-width: 4px;
+  mix-blend-mode: multiply;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* A4 page exact dimensions: 210mm x 297mm */
+.magazine-page {
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), 0 2px 10px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+  page-break-after: always;
+  break-after: page;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.magazine-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Inline editable polish */
+[contenteditable="true"] {
+  outline: none;
+  border-radius: 2px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+[contenteditable="true"]:hover {
+  background-color: rgba(15, 118, 110, 0.08);
+  box-shadow: 0 0 0 1px dashed rgba(15, 118, 110, 0.45);
+}
+
+[contenteditable="true"]:focus {
+  background-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.65);
+}
+
+/* Photo slot hover UI (never prints) */
+.photo-slot-overlay {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.photo-slot:hover .photo-slot-overlay,
+.photo-slot:focus-within .photo-slot-overlay {
+  opacity: 1;
+}
+
+/* High-contrast B&W archive filter for Page 2 (grayscale contrast-125) */
+.bw-vintage {
+  filter: grayscale(100%) contrast(1.25);
+}
+
+/* =============================================================================
+   EXACT 4-PAGE A4 PRINT RULES
+   ============================================================================= */
+@page {
+  size: A4 portrait;
+  margin: 0mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 210mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .magazine-workspace {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    background: none !important;
+  }
+
+  .spread-row {
+    display: block !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    zoom: 1 !important;
+    transform: none !important;
+  }
+
+  .magazine-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    zoom: 1 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .magazine-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .photo-slot-overlay {
+    display: none !important;
+  }
+
+  [contenteditable="true"]:hover,
+  [contenteditable="true"]:focus {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
