@@ -82,7 +82,7 @@ export default function Page3Unfiltered({ page3, onUpdatePage3, onUpdateSlot }) 
             2027
           </div>
           <div className="font-caveat font-bold text-[10px] text-[#141210] leading-none">
-            with love ♥
+            with love ★
           </div>
         </div>
       </div>
@@ -290,23 +290,6 @@ export default function Page3Unfiltered({ page3, onUpdatePage3, onUpdateSlot }) 
           stroke="#ffffff"
           strokeWidth="2.5"
           strokeLinejoin="round"
-        />
-
-        {/* Cute colorful heart trio tucked cleanly into open dark charcoal space */}
-        <path
-          d="M270 606 c-6 -8 -16 -2 -12 7 c3 6 12 12 12 12 s9 -6 12 -12 c4 -9 -6 -15 -12 -7 Z"
-          stroke="#38bdf8"
-          strokeWidth="3.8"
-        />
-        <path
-          d="M306 594 c-6 -8 -15 -2 -11 6 c2 5 11 11 11 11 s9 -6 11 -11 c4 -8 -5 -14 -11 -6 Z"
-          stroke="#facc15"
-          strokeWidth="3.8"
-        />
-        <path
-          d="M294 632 c-6 -8 -15 -2 -11 6 c2 5 11 11 11 11 s9 -6 11 -11 c4 -8 -5 -14 -11 -6 Z"
-          stroke="#ec4899"
-          strokeWidth="3.8"
         />
 
         {/* Playful pastel crown/squiggle above bottom hero */}

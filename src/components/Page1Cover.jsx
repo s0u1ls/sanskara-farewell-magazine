@@ -40,12 +40,12 @@ const RANSOM_FAREWELL = [
   { ch: 'A', bg: '#d41b3f', fg: '#141111', font: 'font-anton', rot: '11deg', size: 'text-[80px]', w: 'w-[25mm]', h: 'h-[29mm]', y: '-translate-y-[3px]', z: 27 },
   // Matches distressed dark charcoal white serif 'N'
   { ch: 'R', bg: '#3e3c3b', fg: '#f6f2eb', font: 'font-baskerville font-bold', rot: '-2deg', size: 'text-[66px]', w: 'w-[24mm]', h: 'h-[26mm]', y: 'translate-y-[1px]', z: 23, shadowText: '3px 3px 0 rgba(0,0,0,0.6)' },
-  // Matches muted slate-teal watercolor orange serif 'G'
-  { ch: 'E', bg: '#5a8893', fg: '#f07c20', font: 'font-garamond font-semibold', rot: '-11deg', size: 'text-[78px]', w: 'w-[25mm]', h: 'h-[27mm]', y: '-translate-y-[6px]', z: 25, shadowText: '1px 2px 0 rgba(35,30,25,0.45)' },
-  // Matches weathered grey card italic orange serif 'a'
-  { ch: 'W', bg: '#626c6d', fg: '#f27f24', font: 'font-instrument italic', rot: '10deg', size: 'text-[72px]', w: 'w-[24mm]', h: 'h-[26mm]', y: 'translate-y-[5px]', z: 24, shadowText: '2px 2px 0 rgba(20,18,16,0.55)' },
-  // Matches crisp cream card forest-green stencil 'U'
-  { ch: 'E', bg: '#f4f0e8', fg: '#124e2b', font: 'font-stencil', rot: '-9deg', size: 'text-[68px]', w: 'w-[24.5mm]', h: 'h-[26mm]', y: '-translate-y-[6px]', z: 26 },
+  // Matches slate-teal card with HIGH-CONTRAST bright tangerine-gold 'E'
+  { ch: 'E', bg: '#1e4e5a', fg: '#ffbe3d', font: 'font-playfair font-black', rot: '-11deg', size: 'text-[76px]', w: 'w-[25mm]', h: 'h-[27mm]', y: '-translate-y-[6px]', z: 25, shadowText: '2px 3px 0 rgba(12,18,22,0.72)' },
+  // Matches weathered grey card italic orange serif 'W'
+  { ch: 'W', bg: '#626c6d', fg: '#ff9633', font: 'font-instrument italic', rot: '10deg', size: 'text-[72px]', w: 'w-[24mm]', h: 'h-[26mm]', y: 'translate-y-[5px]', z: 24, shadowText: '2px 2px 0 rgba(20,18,16,0.55)' },
+  // Matches crisp cream card BOLD dark forest-green stencil 'E'
+  { ch: 'E', bg: '#faf7f0', fg: '#0c5228', font: 'font-stencil', rot: '-9deg', size: 'text-[72px]', w: 'w-[24.5mm]', h: 'h-[26.5mm]', y: '-translate-y-[6px]', z: 26, shadowText: '2px 2px 0 rgba(12,82,40,0.18)' },
   // Matches deep berry-magenta card cream bold serif 'R'
   { ch: 'L', bg: '#8a1c55', fg: '#f6f2eb', font: 'font-baskerville font-bold', rot: '3deg', size: 'text-[68px]', w: 'w-[23.5mm]', h: 'h-[27mm]', y: 'translate-y-[2px]', z: 22 },
   // Matches matte charcoal-black card white serif 'D'

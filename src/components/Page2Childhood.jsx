@@ -92,7 +92,7 @@ export default function Page2Childhood({ page2, onUpdatePage2, onUpdateSlot }) {
               className="font-anton text-[24px] tracking-[0.08em] uppercase leading-none"
             />
           </div>
-          <div className="torn-card bg-[#e7e0d2] border-[2px] border-[#141210] px-5 py-1.5 rotate-[2deg] shadow-[4px_6px_0_rgba(20,18,16,0.9)]">
+          <div className="torn-card bg-[#fef08a] border-[2px] border-[#141210] px-5 py-1.5 rotate-[2deg] shadow-[4px_6px_0_rgba(20,18,16,0.9)]">
             <EditableText
               value={page2.titleAccent}
               onChange={(v) => onUpdatePage2('titleAccent', v)}
@@ -358,12 +358,12 @@ export default function Page2Childhood({ page2, onUpdatePage2, onUpdateSlot }) {
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* Small heart outline cluster */}
+        {/* Star outline replacing heart sticker */}
         <path
-          d="M726 792 c-7 -10 -18 -2 -14 8 c3 7 14 14 14 14 s11 -7 14 -14 c4 -10 -7 -18 -14 -8 Z"
+          d="M726 782 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4 Z"
           stroke="#141210"
-          strokeWidth="3"
-          fill="#f4efe6"
+          strokeWidth="2.6"
+          fill="#fef08a"
         />
         {/* Extra mini sparkle stars & dot confetti */}
         <path d="M294 980 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 l11 -4 Z" fill="#141210" />

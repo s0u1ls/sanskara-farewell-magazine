@@ -115,7 +115,7 @@ export default function Page4BackCover({
             </span>
           </div>
           <span className="font-caveat font-bold text-[16.5px] text-[#1e2420]">
-            keep these forever ♥
+            keep these forever ★
           </span>
         </header>
 

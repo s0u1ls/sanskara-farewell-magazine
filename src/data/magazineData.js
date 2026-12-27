@@ -87,7 +87,7 @@ export const INITIAL_MAGAZINE_DATA = {
           subject: 'Sanskara School · Mentor',
           photo: './photos/pdf/p4_1.jpg', // Real Aprana Mam steps group photo from PDF
           photoPosition: 'center 26%',
-          polaroidCaption: 'My lovely chakkarass ♥',
+          polaroidCaption: 'My lovely chakkarass',
           message:
             "My lovely chakkarass\n\nOur journey together has been filled with countless memories, laughter, learning, little challenges and beautiful moments that I will always cherish. Being your class teacher has been a wonderful experience, and each one of you has made this journey special in your own way.\n\nAs you step into a new chapter of your lives, remember that success is not just about reaching your goals but also about becoming good human beings. Believe in yourselves, stay confident, work hard and never be afraid to dream big.\n\nI may not be with you in every step of your future journey, but my blessings and best wishes will always be with you. No matter where life takes you, you will always hold a special place in my heart.\n\nFly high, shine bright and make us proud!",
           signOff: 'With lots of love, prayers and best wishes,\nYour Class Teacher ❤️',
@@ -119,7 +119,7 @@ export const INITIAL_MAGAZINE_DATA = {
           subject: 'Science · Mentor',
           photo: './photos/p19.jpg',
           photoPosition: 'center 25%',
-          polaroidCaption: 'Forever my dear Kudos ♥',
+          polaroidCaption: 'Forever my dear Kudos',
           message:
             'To My Dearest Kudos,\n\nBeing your class teacher in Grade 11 was one of the most beautiful experiences of my journey at Sanskara. The memories, laughter, affection and special bond we shared will always remain close to my heart.\n\nThough I am no longer a part of Sanskara, being able to share this special moment of your farewell means everything to me.\n\nAs you step into a new chapter, I wish each of you a bright future filled with success, happiness, good health and, above all, a beautiful life surrounded by love and a healthy, happy family.\n\nYou will always be my dear Kudos, and a part of my heart!',
           signOff: 'Ambily Mam ❤️',
@@ -182,7 +182,7 @@ export const INITIAL_MAGAZINE_DATA = {
     title: 'MEMORIES',
     yearPill: '2025–2027',
     subtitle: 'taped-up moments, trip chaos & everything we never want to forget',
-    handwrittenFooter: 'the best days were always the loud ones ♥',
+    handwrittenFooter: 'the best days were always the loud ones ★',
     slots: [
       { id: 'p3-1', src: './photos/pdf/p3_22.jpg', caption: 'beach day forever!', pos: 'center 38%' },
       { id: 'p3-2', src: './photos/pdf/p3_4.jpg', caption: 'mirror chaos haha', pos: 'center center' },
