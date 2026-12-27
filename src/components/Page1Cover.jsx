@@ -80,6 +80,7 @@ export default function Page1Cover({
         backgroundImage:
           'radial-gradient(rgba(20,18,16,0.06) 0.75px, transparent 0.75px), linear-gradient(180deg, rgba(245,243,238,0.6) 0%, rgba(205,201,193,0.45) 100%)',
         backgroundSize: '7px 7px, 100% 100%',
+        border: '5.5mm solid #facc15',
       }}
       aria-label="Page 1 Front Cover"
     >

@@ -117,7 +117,7 @@ export const INITIAL_MAGAZINE_DATA = {
           name: 'Ambily Mam',
           role: 'CLASS TEACHER · GRADE 11',
           subject: 'Science · Mentor',
-          photo: './photos/p19.jpg',
+          photo: null,
           photoPosition: 'center 25%',
           polaroidCaption: 'Forever my dear Kudos',
           message:
@@ -132,7 +132,7 @@ export const INITIAL_MAGAZINE_DATA = {
           name: 'Dhanya Mam',
           role: 'TEACHER · SCIENCE',
           subject: 'Science · Mentor',
-          photo: './photos/p41.jpg',
+          photo: null,
           photoPosition: 'center 25%',
           polaroidCaption: 'Dream big, stay humble ★',
           message:
