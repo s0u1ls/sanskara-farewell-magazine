@@ -2,303 +2,280 @@ import PhotoSlot from './PhotoSlot'
 import EditableText from './EditableText'
 
 /**
- * Page 4 — Back Cover: Informal Scrapbook Edition
- * Matches Pages 2 & 3 seamlessly: textured paper ground, jagged marker masthead,
- * no formal top banner or school logo, patterned washi tapes, paperclip, postage stamp,
- * stickers, doodles, and two big warm taped-in letter cards with Polaroids.
- * Swaps cleanly between Commerce Edition (Vidhya Mam & Aprana Mam) and Science Edition.
+ * Page 4 — Back Cover: Open Journal / Notebook Design Language
+ * Inspired directly by the serene open Moleskine reference:
+ * pale mist-to-sage wash background, soft coral crayon spiral doodle,
+ * two stacked open rounded notebooks with cream lined "notes" pages,
+ * center gutter spine shadow, handwritten cursive teacher letters,
+ * hand-drawn circled signatures, and Polaroid photos clipped straight onto
+ * the page with sleek rose-gold paperclips!
  */
 export default function Page4BackCover({
   data,
   edition,
   onUpdateTeacherCard,
-  onUpdateEdition,
 }) {
+  const isScience = edition.id === 'science'
+
+  const renderPaperclip = () => (
+    <svg
+      className="pointer-events-none absolute -top-[6mm] left-1/2 -translate-x-1/2 z-30 drop-shadow-[0_2px_3px_rgba(0,0,0,0.28)]"
+      width="22"
+      height="54"
+      viewBox="0 0 26 62"
+      fill="none"
+    >
+      <path
+        d="M19 14 V44 C19 52 13 58 8 58 C3 58 2 52 2 45 V12 C2 6 6 2 11.5 2 C17 2 22 6 22 13 V42 C22 46 19 49 15 49 C11.5 49 9.5 46 9.5 42 V16"
+        stroke="#d8a395"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M19 14 V44 C19 52 13 58 8 58"
+        stroke="#f3d4ca"
+        strokeWidth="1"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+    </svg>
+  )
+
   return (
     <section
-      className="magazine-page archive-paper-bg relative flex flex-col p-[8.5mm] select-none overflow-hidden"
-      aria-label="Page 4 Informal Scrapbook Teacher Letters"
+      className="magazine-page relative flex flex-col justify-between overflow-hidden select-none"
+      style={{
+        background: isScience
+          ? 'linear-gradient(180deg, #eff4ef 0%, #e5ede6 40%, #9db39f 62%, #7c9680 100%)'
+          : 'linear-gradient(180deg, #f6f1ea 0%, #efe6db 40%, #cbb49e 64%, #ab8f79 100%)',
+      }}
+      aria-label="Page 4 Open Journal Farewell Letters"
     >
-      {/* Paper grain & subtle graph-paper swatches peeking behind cards */}
-      <div className="grain-overlay absolute inset-0 z-0 opacity-28" />
+      {/* Subtle organic painted wash / shimmer at bottom half (echoes sunlit water texture in ref!) */}
       <div
-        className="pointer-events-none absolute top-0 left-0 w-[86mm] h-[54mm] opacity-28 z-0"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] z-0 opacity-45"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(20,18,16,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,18,16,0.16) 1px, transparent 1px)',
-          backgroundSize: '8px 8px',
+            'radial-gradient(ellipse 38px 9px at 20% 25%, rgba(255,255,255,0.6) 0%, transparent 70%), radial-gradient(ellipse 54px 12px at 68% 48%, rgba(255,255,255,0.5) 0%, transparent 70%), radial-gradient(ellipse 28px 8px at 42% 72%, rgba(255,255,255,0.55) 0%, transparent 70%), radial-gradient(ellipse 46px 10px at 84% 78%, rgba(255,255,255,0.45) 0%, transparent 70%), radial-gradient(ellipse 22px 6px at 14% 82%, rgba(255,255,255,0.5) 0%, transparent 70%)',
         }}
       />
-      <div
-        className="halftone-dots absolute bottom-0 right-0 w-[56mm] h-[48mm] opacity-18 pointer-events-none z-0"
-        style={{
-          maskImage: 'radial-gradient(circle at bottom right, black 20%, transparent 100%)',
-          WebkitMaskImage: 'radial-gradient(circle at bottom right, black 20%, transparent 100%)',
-        }}
-      />
+      <div className="grain-overlay absolute inset-0 z-0 opacity-24" />
 
-      {/* HAND-DRAWN SVG DOODLES & STICKERS (in open margins — zero overlap with text!) */}
+      {/* Soft coral-peach crayon spiral doodle curling across the top-left (exact ref signature!) */}
       <svg
-        className="absolute inset-0 w-full h-full pointer-events-none z-[25]"
-        viewBox="0 0 794 1123"
+        className="pointer-events-none absolute top-[3mm] left-[-10mm] z-[24] opacity-75"
+        width="255"
+        height="175"
+        viewBox="0 0 280 190"
         fill="none"
       >
-        {/* Paper airplane + dashed trail top-right */}
-        <path d="M555 48 Q620 18 666 56" stroke="#141210" strokeWidth="2.4" strokeDasharray="6 5" />
-        <path d="M670 58 l-19 -2 l6 6 l-1 8 Z" fill="#facc15" stroke="#141210" strokeWidth="1.8" />
-
-        {/* Sparkle star top-left */}
         <path
-          d="M44 58 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6 Z"
-          fill="#fdfaf3"
-          stroke="#ec4899"
-          strokeWidth="3"
-          strokeLinejoin="round"
+          d="M-10 88 C28 148, 86 130, 74 72 C64 26, 26 42, 42 88 C58 134, 146 132, 148 64 C150 20, 108 26, 118 76 C128 124, 212 118, 224 44"
+          stroke={isScience ? '#eb9b88' : '#e07a5f'}
+          strokeWidth="6.5"
+          strokeLinecap="round"
+          strokeDasharray="1 1.5"
+          opacity="0.72"
         />
-
-        {/* Yellow smiley sticker near top-right */}
-        <g transform="translate(734, 72) rotate(12)">
-          <circle cx="0" cy="0" r="17" fill="#facc15" stroke="#141210" strokeWidth="2.8" />
-          <circle cx="-5.5" cy="-4.5" r="2.3" fill="#141210" />
-          <circle cx="5.5" cy="-4.5" r="2.3" fill="#141210" />
-          <path d="M-7 4 Q0 11 7 4" stroke="#141210" strokeWidth="2.6" strokeLinecap="round" />
-        </g>
-
-        {/* Heart doodle left margin between cards */}
         <path
-          d="M20 510 c-6 -8 -16 -2 -12 7 c3 6 12 12 12 12 s9 -6 12 -12 c4 -9 -6 -15 -12 -7 Z"
-          fill="#f472b6"
-          stroke="#141210"
-          strokeWidth="2"
+          d="M-4 92 C32 146, 84 128, 72 74 C62 32, 30 46, 46 90 C62 132, 144 128, 146 66 C148 24, 112 30, 122 78 C132 122, 210 116, 222 48"
+          stroke={isScience ? '#f4b9aa' : '#f2b5a2'}
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          opacity="0.65"
         />
-        {/* Tiny blue sparkle right margin */}
-        <path
-          d="M772 520 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4 Z"
-          fill="#38bdf8"
-        />
-
-        {/* Daisy flower sticker bottom-left */}
-        <g transform="translate(36, 1072)">
-          <circle cx="0" cy="-9" r="5.5" fill="#fdfaf3" stroke="#141210" strokeWidth="1.2" />
-          <circle cx="8" cy="-3" r="5.5" fill="#fdfaf3" stroke="#141210" strokeWidth="1.2" />
-          <circle cx="5" cy="7" r="5.5" fill="#fdfaf3" stroke="#141210" strokeWidth="1.2" />
-          <circle cx="-5" cy="7" r="5.5" fill="#fdfaf3" stroke="#141210" strokeWidth="1.2" />
-          <circle cx="-8" cy="-3" r="5.5" fill="#fdfaf3" stroke="#141210" strokeWidth="1.2" />
-          <circle cx="0" cy="0" r="5" fill="#facc15" stroke="#141210" strokeWidth="1.2" />
-        </g>
-
-        {/* Mini music note bottom-right */}
-        <g transform="translate(744, 1062) rotate(-10)" stroke="#141210" strokeWidth="2.6" strokeLinecap="round">
-          <path d="M0 14 V0 L12 -3 V11" />
-          <circle cx="-3" cy="15" r="3.4" fill="#141210" />
-          <circle cx="9" cy="12" r="3.4" fill="#141210" />
-        </g>
-
-        {/* Cute star dots placed safely above footer line */}
-        <path d="M510 1044 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3 Z" fill="#facc15" stroke="#141210" strokeWidth="1" />
       </svg>
 
-      {/* Main informal scrapbook stack */}
-      <div className="relative z-10 flex flex-col h-full justify-between">
-        {/* INFORMAL SCRAPBOOK HEADING (no formal school bar or logo!) */}
-        <header className="relative flex flex-col items-center justify-center pt-[2mm] pb-[3.5mm] shrink-0">
-          {/* Small taped edition tag */}
-          <div className="flex items-center gap-2 mb-1.5 -rotate-[1.5deg]">
-            <span
-              className="torn-strip px-2.5 py-0.5 text-[7.5px] font-mono-zine font-bold tracking-[0.2em] uppercase text-[#fdfaf3] shadow-sm"
-              style={{ backgroundColor: edition.accentColor }}
-            >
-              {edition.shortBadge} · {data.academicYear}
-            </span>
-            <span className="font-caveat font-bold text-[15px] text-[#3a352f]">
-              little notes we’ll keep forever
-            </span>
-          </div>
+      {/* Delicate soft bottom-right crayon loop */}
+      <svg
+        className="pointer-events-none absolute bottom-[8mm] right-[-6mm] z-[24] opacity-55"
+        width="170"
+        height="120"
+        viewBox="0 0 180 130"
+        fill="none"
+      >
+        <path
+          d="M12 110 C42 40, 110 38, 102 84 C96 116, 60 100, 82 64 C104 28, 162 28, 174 62"
+          stroke={isScience ? '#fdf8f3' : '#f9ece2'}
+          strokeWidth="4.5"
+          strokeLinecap="round"
+        />
+      </svg>
 
-          {/* Jagged yellow-backed marker heading matching Page 3's "MEMORIES"! */}
-          <div className="relative">
-            <div
-              className="px-6 py-1.5 -rotate-[1.2deg] shadow-[0_7px_16px_rgba(0,0,0,0.2)]"
-              style={{
-                backgroundColor: '#facc15',
-                clipPath:
-                  'polygon(1% 12%, 11% 0%, 24% 8%, 38% 0%, 52% 7%, 66% 0%, 80% 8%, 94% 1%, 100% 24%, 98% 72%, 100% 94%, 86% 100%, 70% 92%, 54% 100%, 38% 92%, 22% 100%, 8% 92%, 0% 82%, 1% 42%)',
-              }}
-            >
-              <EditableText
-                value={edition.teacherHeading}
-                onChange={(v) => onUpdateEdition('teacherHeading', v)}
-                className="font-marker text-[31px] leading-[0.95] tracking-[0.02em] text-[#141210]"
-              />
-            </div>
-            {/* Decorative hand-drawn underline */}
-            <svg className="w-[70%] h-[8px] mx-auto mt-1" viewBox="0 0 220 12" fill="none">
-              <path
-                d="M4 8 Q58 2 112 7 T216 5"
-                stroke={edition.secondaryColor}
-                strokeWidth="3.2"
-                strokeLinecap="round"
-              />
-            </svg>
+      {/* MAIN STACK: Tiny understated edition header + 2 stacked OPEN MOLESKINE JOURNALS */}
+      <div className="relative z-10 flex flex-col h-full justify-between px-[11mm] pt-[8mm] pb-[6.5mm] gap-[5.5mm]">
+        {/* Whisper-quiet informal top label */}
+        <header className="flex items-center justify-between px-1 shrink-0">
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-garamond italic text-[20px] leading-none text-[#2c342e]">
+              notes from our teachers
+            </span>
+            <span className="font-mono-zine text-[7px] tracking-[0.22em] uppercase text-[#4a554c]">
+              · {edition.shortBadge} · {data.academicYear}
+            </span>
           </div>
+          <span className="font-caveat font-bold text-[16px] text-[#3a453c]">
+            keep these forever ♥
+          </span>
         </header>
 
-        {/* TWO INFORMAL TAPED-IN NOTEBOOK LETTER CARDS WITH CLEAN POLAROIDS */}
-        <div className="flex-1 min-h-0 flex flex-col justify-between gap-[6.5mm] px-[1.5mm] py-[1mm]">
+        {/* TWO STACKED OPEN NOTEBOOKS */}
+        <div className="flex-1 min-h-0 flex flex-col justify-between gap-[6.5mm]">
           {edition.teachers.map((teacher, idx) => {
-            const photoOnLeft = idx === 0
-            const isLong = (teacher.message || '').length > 520
-            return (
-              <article
-                key={teacher.id}
-                className={`relative lined-letter-bg border-[1.5px] border-[#141210]/45 shadow-[0_10px_24px_rgba(20,18,16,0.18)] px-[5.5mm] py-[4.6mm] flex flex-col justify-between min-h-0 ${
-                  isLong ? 'flex-[1.34]' : 'flex-[0.96]'
-                }`}
-                style={{ transform: `rotate(${teacher.cardTilt})` }}
-              >
-                {/* Patterned washi tape holding top corners */}
-                <div
-                  className="absolute -top-[2.6mm] left-[16mm] w-[22mm] h-[5.2mm] -rotate-[5deg] shadow-sm z-20"
-                  style={
-                    idx === 0
-                      ? {
-                          backgroundImage:
-                            'repeating-linear-gradient(45deg, rgba(15,118,110,0.88) 0 5px, rgba(45,212,191,0.88) 5px 10px)',
-                        }
-                      : {
-                          backgroundColor: 'rgba(244, 63, 94, 0.85)',
-                          backgroundImage:
-                            'radial-gradient(rgba(255,255,255,0.55) 1.2px, transparent 1.4px)',
-                          backgroundSize: '5px 5px',
-                        }
-                  }
-                />
-                <div
-                  className="absolute -top-[2.6mm] right-[16mm] w-[20mm] h-[5mm] rotate-[5deg] shadow-sm z-20"
-                  style={{
-                    background: 'rgba(241, 229, 198, 0.92)',
-                    borderLeft: '1px dashed rgba(120,100,65,0.32)',
-                    borderRight: '1px dashed rgba(120,100,65,0.32)',
-                  }}
-                />
+            const isLong = (teacher.message || '').length > 560
+            const photoOnRight = idx === 0
 
-                {/* Cute paperclip on Card 1 */}
-                {idx === 0 && (
-                  <svg
-                    className="pointer-events-none absolute -top-[4mm] right-[54mm] z-30 rotate-[8deg] drop-shadow"
-                    width="18"
-                    height="40"
-                    viewBox="0 0 24 52"
-                    fill="none"
-                  >
-                    <path
-                      d="M17 14 V38 C17 44 12 48 8 48 C4 48 2 44 2 38 V10 C2 5 6 2 11 2 C16 2 20 6 20 11 V36 C20 39 17 42 14 42 C11 42 9 39 9 36 V14"
-                      stroke="#1f1d1a"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                )}
-
-                {/* Torn corner sticker pill */}
+            const notebookTextPage = (
+              <div className="relative flex-1 min-w-0 px-[6.5mm] py-[4.5mm] flex flex-col justify-between lined-letter-bg">
+                {/* Tiny corner 'notes' label echoing the Moleskine reference */}
                 <div
-                  className="torn-strip absolute -bottom-[2.8mm] right-[6mm] px-2.5 py-0.5 rotate-[2.5deg] z-20 shadow-sm text-[#fdfaf3]"
-                  style={{
-                    backgroundColor: idx === 0 ? edition.accentColor : edition.secondaryColor,
-                  }}
-                >
-                  <span className="font-caveat font-bold text-[13.5px] leading-none">
-                    {idx === 0 ? 'forever grateful ♥' : 'best teachers ever ★'}
-                  </span>
-                </div>
-
-                {/* Inner 2-column layout (alternating Polaroid side) */}
-                <div
-                  className={`flex-1 min-h-0 flex items-center gap-[5.5mm] ${
-                    photoOnLeft ? 'flex-row' : 'flex-row-reverse'
+                  className={`font-garamond italic text-[11px] text-[#8d8475] mb-1 shrink-0 ${
+                    photoOnRight ? 'text-left' : 'text-right'
                   }`}
                 >
-                  {/* Clean Polaroid Photo Slot (pushpin + masking tape!) */}
+                  notes
+                </div>
+
+                {/* Handwritten cursive ink farewell letter */}
+                <div className="flex-1 min-h-0 flex flex-col justify-center">
+                  <EditableText
+                    value={teacher.message}
+                    onChange={(v) => onUpdateTeacherCard(idx, 'message', v)}
+                    multiline
+                    className={`font-caveat font-semibold text-[#23211e] whitespace-pre-line ${
+                      isLong
+                        ? 'text-[13.4px] leading-[1.16]'
+                        : 'text-[16px] leading-[1.24]'
+                    }`}
+                  />
+                </div>
+
+                {/* Circled handwritten signature (matches "GO DEEPER" pen circle in reference!) */}
+                <div className="mt-2 flex items-center justify-between gap-2 shrink-0">
+                  <div className="relative inline-block px-3 py-1">
+                    <svg
+                      className="pointer-events-none absolute inset-0 w-full h-full"
+                      viewBox="0 0 180 44"
+                      preserveAspectRatio="none"
+                      fill="none"
+                    >
+                      <path
+                        d="M12 24 C8 8, 165 4, 170 22 C175 40, 18 42, 10 24 C6 15, 76 6, 152 12"
+                        stroke="#2b2824"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        opacity="0.72"
+                      />
+                    </svg>
+                    <EditableText
+                      value={teacher.signOff}
+                      onChange={(v) => onUpdateTeacherCard(idx, 'signOff', v)}
+                      multiline
+                      className={`font-caveat font-bold text-[#1b1917] whitespace-pre-line relative z-10 ${
+                        isLong ? 'text-[14.5px] leading-[1.08]' : 'text-[15.5px] leading-[1.1]'
+                      }`}
+                    />
+                  </div>
+                </div>
+              </div>
+            )
+
+            const notebookPhotoPage = (
+              <div className="relative w-[78mm] shrink-0 px-[6.5mm] py-[4.5mm] flex flex-col justify-between lined-letter-bg">
+                <div
+                  className={`font-garamond italic text-[11px] text-[#8d8475] mb-1 shrink-0 ${
+                    photoOnRight ? 'text-right' : 'text-left'
+                  }`}
+                >
+                  notes
+                </div>
+
+                {/* Polaroid clipped right onto the open notebook page with a rose-gold paperclip! */}
+                <div className="my-auto relative flex flex-col items-center">
                   <div
-                    className="relative bg-white p-[2.3mm] pb-[5.5mm] shadow-[0_10px_22px_rgba(0,0,0,0.26)] border border-[#141210]/12 w-[62mm] shrink-0"
+                    className="relative bg-white p-[2.6mm] pb-[5.5mm] shadow-[0_10px_22px_rgba(30,26,22,0.22)] border border-black/8 w-full"
                     style={{ transform: `rotate(${teacher.polaroidTilt})` }}
                   >
-                    <div
-                      className="w-[4.6mm] h-[4.6mm] rounded-full border-2 border-white shadow-md absolute -top-[2mm] left-1/2 -translate-x-1/2 z-20"
-                      style={{
-                        backgroundColor: idx === 0 ? '#ef4444' : '#0f766e',
-                      }}
-                    />
+                    {renderPaperclip()}
                     <PhotoSlot
                       src={teacher.photo}
                       alt={teacher.name}
                       objectPosition={teacher.photoPosition}
                       label={`${teacher.name} Polaroid`}
                       onUpload={(url) => onUpdateTeacherCard(idx, 'photo', url)}
-                      className="w-full h-[46mm] bg-stone-900"
+                      className={`w-full bg-stone-900 ${isLong ? 'h-[56mm]' : 'h-[50mm]'}`}
                     />
-                    <div className="pt-[2mm] text-center">
+                    <div className="pt-[2.2mm] text-center">
                       <EditableText
-                        value={teacher.polaroidCaption}
-                        onChange={(v) => onUpdateTeacherCard(idx, 'polaroidCaption', v)}
-                        className="font-caveat font-bold text-[13.5px] leading-none text-[#1f1d1a]"
+                        value={teacher.name}
+                        onChange={(v) => onUpdateTeacherCard(idx, 'name', v)}
+                        className="font-caveat font-bold text-[16.5px] leading-none text-[#1e1b18]"
                       />
                     </div>
                   </div>
+                </div>
 
-                  {/* Letter Text Column (large, warm, super readable!) */}
-                  <div className="flex-1 min-w-0 h-full flex flex-col justify-between py-0.5">
-                    <div>
-                      <div className="flex items-center gap-2 mb-1 flex-wrap">
-                        <EditableText
-                          value={teacher.name}
-                          onChange={(v) => onUpdateTeacherCard(idx, 'name', v)}
-                          className="font-playfair font-black text-[25px] leading-[1.06] text-[#141210]"
-                        />
-                        <span
-                          className="inline-block px-2 py-[1.5px] rounded-full text-[6.6px] font-mono-zine font-bold tracking-[0.14em] uppercase text-[#fdfaf3]"
-                          style={{
-                            backgroundColor: idx === 0 ? edition.accentColor : edition.secondaryColor,
-                          }}
-                        >
-                          <EditableText
-                            value={teacher.role}
-                            onChange={(v) => onUpdateTeacherCard(idx, 'role', v)}
-                          />
-                        </span>
-                      </div>
+                <div className="text-center shrink-0">
+                  <EditableText
+                    value={teacher.polaroidCaption}
+                    onChange={(v) => onUpdateTeacherCard(idx, 'polaroidCaption', v)}
+                    className="font-garamond italic text-[11px] text-[#6d6558]"
+                  />
+                </div>
+              </div>
+            )
 
-                      <EditableText
-                        value={teacher.message}
-                        onChange={(v) => onUpdateTeacherCard(idx, 'message', v)}
-                        multiline
-                        className={`font-news text-[#1f1d1a] whitespace-pre-line text-justify ${
-                          isLong ? 'text-[11.8px] leading-[1.5]' : 'text-[13.6px] leading-[1.62]'
-                        }`}
+            return (
+              <article
+                key={teacher.id}
+                className={`relative flex rounded-[5px] bg-[#1e293b] p-[1.8mm] shadow-[0_18px_36px_rgba(24,34,26,0.34),0_3px_8px_rgba(0,0,0,0.2)] min-h-0 ${
+                  isLong ? 'flex-[1.28]' : 'flex-[0.94]'
+                }`}
+                style={{ transform: `rotate(${teacher.cardTilt})` }}
+              >
+                {/* Open notebook cream double-page spread */}
+                <div className="relative flex w-full h-full rounded-[3px] overflow-hidden bg-[#faf6ec]">
+                  {photoOnRight ? (
+                    <>
+                      {notebookTextPage}
+                      {/* Realistic center spine gutter shadow */}
+                      <div
+                        className="w-[5mm] shrink-0 z-10 pointer-events-none"
+                        style={{
+                          background:
+                            'linear-gradient(to right, rgba(60,52,42,0.03) 0%, rgba(40,34,26,0.16) 45%, rgba(20,18,14,0.24) 50%, rgba(40,34,26,0.12) 56%, rgba(60,52,42,0.02) 100%)',
+                        }}
                       />
-                    </div>
-
-                    <div className="pt-2.5 mt-2 border-t border-dotted border-[#141210]/35 flex items-end justify-between gap-2">
-                      <EditableText
-                        value={teacher.signOff}
-                        onChange={(v) => onUpdateTeacherCard(idx, 'signOff', v)}
-                        multiline
-                        className="font-caveat font-bold text-[19.5px] leading-[1.15] text-[#141210] whitespace-pre-line"
+                      {notebookPhotoPage}
+                    </>
+                  ) : (
+                    <>
+                      {notebookPhotoPage}
+                      {/* Realistic center spine gutter shadow */}
+                      <div
+                        className="w-[5mm] shrink-0 z-10 pointer-events-none"
+                        style={{
+                          background:
+                            'linear-gradient(to right, rgba(60,52,42,0.03) 0%, rgba(40,34,26,0.16) 45%, rgba(20,18,14,0.24) 50%, rgba(40,34,26,0.12) 56%, rgba(60,52,42,0.02) 100%)',
+                        }}
                       />
-                    </div>
-                  </div>
+                      {notebookTextPage}
+                    </>
+                  )}
                 </div>
               </article>
             )
           })}
         </div>
 
-        {/* MINIMAL INFORMAL BOTTOM LINE (no formal school bar!) */}
-        <footer className="mt-[4mm] px-[10mm] flex items-center justify-between text-[7px] font-mono-zine tracking-[0.18em] text-[#44403c] shrink-0">
-          <span className="font-caveat font-bold text-[16px] tracking-normal text-[#141210]">
-            that’s a wrap — see you around, legends ♥
+        {/* Quiet minimal bottom footer */}
+        <footer className="flex items-center justify-between px-1 shrink-0">
+          <span className="font-garamond italic text-[13px] text-[#fdfaf3] drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]">
+            turned pages, lasting memories
           </span>
-          <span className="font-bold">PAGE 04 OF 04</span>
+          <span className="font-mono-zine text-[6.8px] tracking-[0.22em] text-[#fdfaf3]/95 drop-shadow-[0_1px_2px_rgba(0,0,0,0.28)]">
+            PAGE 04 OF 04
+          </span>
         </footer>
       </div>
     </section>
