@@ -403,13 +403,13 @@ export default function Page3Unfiltered({ page3, onUpdatePage3, onUpdateSlot }) 
         <span className="font-caveat font-bold text-[19px] leading-none">explore</span>
       </div>
 
-      {/* Readable handwritten caption pill cleanly in the open dark pocket under the title — NEVER covering faces! */}
-      <div className="absolute top-[148mm] left-[36mm] z-[34] -rotate-[2deg]">
+      {/* Clean pill banner tucked into open dark space right above the yellow sparkles — never over any photo! */}
+      <div className="absolute top-[158mm] right-[6mm] z-[34] rotate-[2deg]">
         <div className="bg-[#fdfaf3]/94 text-[#141210] px-2.5 py-0.5 shadow-md border border-[#141210]/20 torn-strip">
           <EditableText
             value={page3.subtitle}
             onChange={(v) => onUpdatePage3('subtitle', v)}
-            className="font-caveat font-bold text-[12.5px] leading-none whitespace-nowrap"
+            className="font-caveat font-bold text-[12px] leading-none whitespace-nowrap"
           />
         </div>
       </div>

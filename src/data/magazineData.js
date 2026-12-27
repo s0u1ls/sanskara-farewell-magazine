@@ -181,7 +181,7 @@ export const INITIAL_MAGAZINE_DATA = {
     kicker: 'SHARED SCRAPBOOK · PAGE 03',
     title: 'MEMORIES',
     yearPill: '2025–2027',
-    subtitle: 'taped-up moments, trip chaos & everything we never want to forget',
+    subtitle: 'trip chaos & forever memories',
     handwrittenFooter: 'the best days were always the loud ones ★',
     slots: [
       { id: 'p3-1', src: './photos/pdf/p3_22.jpg', caption: 'beach day forever!', pos: 'center 38%' },
