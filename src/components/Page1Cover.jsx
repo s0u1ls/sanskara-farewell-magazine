@@ -192,18 +192,11 @@ export default function Page1Cover({
             <span className="h-[0.8px] w-[24mm] bg-[#1c1a18]/75" />
           </div>
 
-          {/* Solid heavy ghost line directly behind ransom cutouts (like "BROOKLYN COLLEGE" in reference) */}
-          <div className="relative w-full text-center pointer-events-none -mb-[9mm]">
-            <div className="font-archivo text-[22px] tracking-[0.04em] text-[#3a3836]/90 uppercase leading-none whitespace-nowrap">
-              {data.schoolName} · {data.academicYear}
-            </div>
-            <div className="font-anton text-[88px] tracking-[0.02em] text-[#2a2826]/78 uppercase leading-[0.8] whitespace-nowrap -mt-[1mm]">
-              FAREWELL
-            </div>
-          </div>
+          {/* Clean subtle spacing above ransom cutouts (removed overlapped second Sanskara School ghost line) */}
+          <div className="relative w-full text-center pointer-events-none h-[6mm]" />
 
           {/* GIANT OVERLAPPING RANSOM-NOTE MASTHEAD ("THE FAREWELL TIMES") */}
-          <div className="relative w-full flex flex-col items-center -mt-[19mm] z-20">
+          <div className="relative w-full flex flex-col items-center -mt-[4mm] z-20">
             {/* Row 1: "THE" tilted top-left + Edition Stamp cleanly INSIDE top-right edge */}
             <div className="w-full flex items-end justify-between pl-[1mm] pr-[1mm] mb-[-4.5mm] relative z-30">
               <div className="flex items-center -space-x-[1.5px]">
@@ -293,8 +286,8 @@ export default function Page1Cover({
                 'polygon(1.8% 3%, 8% 0.5%, 16% 2.5%, 24% 0%, 34% 2%, 44% 0.3%, 55% 1.8%, 66% 0%, 76% 2.2%, 86% 0.4%, 94% 2.4%, 99% 1%, 100% 10%, 98.8% 24%, 100% 38%, 98.6% 54%, 100% 70%, 98.8% 85%, 97.6% 98.5%, 88% 99.6%, 72% 98.6%, 54% 100%, 36% 98.5%, 18% 99.7%, 1.6% 98.8%, 0.4% 86%, 1.4% 72%, 0% 56%, 1.3% 40%, 0.2% 24%)',
             }}
           >
-            {/* PHOTO 1 — HUGE COLOR HERO CLASS PHOTO (proportioned so ALL 13 Commerce & Science faces fit cleanly!) */}
-            <div className="relative w-full flex-[1.06] min-h-0 bg-[#141210]">
+            {/* PHOTO 1 — HUGE COLOR HERO CLASS PHOTO (all faces clearly visible!) */}
+            <div className="relative w-full flex-[1.08] min-h-0 bg-[#141210]">
               <PhotoSlot
                 src={edition.coverPhoto}
                 alt={`${edition.label} Class Group Photo`}
@@ -324,12 +317,12 @@ export default function Page1Cover({
               </div>
             </div>
 
-            {/* PHOTO 2 — GRAINY MONOCHROME MEMORY BAND */}
+            {/* PHOTO 2 — GRAINY MONOCHROME MEMORY BAND (framed higher so all faces clear tagline!) */}
             <div className="relative w-full flex-[1.12] min-h-0 bg-[#141210]">
               <PhotoSlot
                 src={edition.coverBackdropPhoto}
                 alt={`${edition.label} Second Cover Photo`}
-                objectPosition="center 32%"
+                objectPosition="center 18%"
                 label={`${edition.badge} Second Cover Photo (B&W)`}
                 imgClassName="vanguard-bw-grade"
                 onUpload={(url) => onUpdateEdition('coverBackdropPhoto', url)}
@@ -338,10 +331,10 @@ export default function Page1Cover({
 
               {/* Dark halftone newsprint bottom strip with tagline */}
               <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 pt-[14mm] pb-[4.8mm] pl-[10mm] pr-[26mm]"
+                className="pointer-events-none absolute inset-x-0 bottom-0 pt-[9mm] pb-[3.8mm] pl-[10mm] pr-[26mm]"
                 style={{
                   background:
-                    'linear-gradient(to top, rgba(16,15,13,0.96) 0%, rgba(16,15,13,0.85) 58%, transparent 100%)',
+                    'linear-gradient(to top, rgba(16,15,13,0.96) 0%, rgba(16,15,13,0.82) 55%, transparent 100%)',
                 }}
               >
                 <EditableText

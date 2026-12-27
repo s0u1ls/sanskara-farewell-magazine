@@ -67,7 +67,7 @@ export const INITIAL_MAGAZINE_DATA = {
       teachers: [
         {
           id: 'com-t1',
-          name: 'Vidhya Mam',
+          name: "Vidya Ma'am",
           role: 'TEACHER · COMMERCE',
           subject: 'Sanskara School · Mentor',
           photo: './photos/pdf/p4_2.jpg', // Real Vidya Ma'am classroom selfie from PDF
@@ -82,7 +82,7 @@ export const INITIAL_MAGAZINE_DATA = {
         },
         {
           id: 'com-t2',
-          name: 'Aprana Mam',
+          name: "Aparna Ma'am",
           role: 'CLASS TEACHER · COMMERCE',
           subject: 'Sanskara School · Mentor',
           photo: './photos/pdf/p4_1.jpg', // Real Aprana Mam steps group photo from PDF
